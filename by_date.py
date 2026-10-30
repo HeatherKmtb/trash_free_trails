@@ -6,6 +6,8 @@ Created on Thu Nov 27 09:48:08 2025
 @author: heatherkay
 """
 import pandas as pd
+import glob
+import os
 
 def date_range_tot_items(folderin, start_date, end_date):
     """
@@ -564,8 +566,17 @@ def date_location_extract_data(folderin, start_date, end_date, postcode, foldero
         dfs[name] = df[(df['date_dt'] >= start) & 
                        (df['date_dt'] <= end) &
                        (df['postcode'].str.startswith(postcode, na=False))]
-        
-        dfs[name].to_csv(folderout + name + '.csv', index=False)
+        if dfs[name].empty:
+            continue
+        else:
+            dfs[name].to_csv(folderout + name + postcode + '.csv', index=False)
+
+def joining_new_dfs(folderin, folderout, name):
+    csv_files = glob.glob(os.path.join(folderin, name + "*.csv"))
+
+    dfs = [pd.read_csv(f) for f in csv_files]
+    combined_df = pd.concat(dfs, ignore_index=True)
+    combined_df.to_csv(os.path.join(folderout, name + ".csv"), index=False)
         
         
     

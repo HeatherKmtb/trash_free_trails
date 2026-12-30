@@ -577,12 +577,12 @@ def joining_new_dfs(folderin, folderout):
     
     for name in names:
         csv_files = glob.glob(os.path.join(folderin, name + "*.csv"))
-        
-        if csv_files.empty:
-            print('missing ' + name)
-            continue
 
         dfs = [pd.read_csv(f) for f in csv_files]
+        
+        if dfs.empty:
+            print('missing ' + name)
+            continue
         combined_df = pd.concat(dfs, ignore_index=True)
         combined_df.to_csv(os.path.join(folderout, name + ".csv"), index=False)
     

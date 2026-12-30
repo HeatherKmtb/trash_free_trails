@@ -296,69 +296,7 @@ def overview_stats(folderin, folderout):
         total_kg = removed_items / 57  
 #volume of removed items as number of coke cans
         total_cokecans = removed_items / 1.04
-        '''
-        ATI_srvy = survey['AdjTotItems']
-        ATI_srvy_correct_itms = [x for x in ATI_srvy if str(x) != '#DIV/0!']
-        ATI_srvy_correct = [float(i) for i in ATI_srvy_correct_itms]
-        ATI_survey = sum(ATI_srvy_correct)
-    
-        ATIs = []
-        for index, i in CSsurvey.iterrows():
-            TotItems = i['TotItems']#.astype(float)
-            people = i['People']#.astype(float)
-            hours = i['Time_hours']#.astype(float)
-            time = hours*60
-            area = i['Area_km2']#.astype(float)
-            km = area / 0.006
-            #calculate ATI
-            denominator = (people*time)*km
-            if denominator == 0:
-                continue
-            AdjTotItems = TotItems/denominator 
-            if AdjTotItems > 0:
-                ATIs.append(AdjTotItems)
-        
-        
-        for index, i in count.iterrows():
-            TotItems = i['TotItems']#.astype(float)
-            people = i['People']#.astype(float)
-            time = 1.38
-            m = i['Total_distance(m)']#.astype(float)
-            kmc = m / 1000
-            #calculate ATI
-            denominator = (people*time)*kmc
-            if denominator == 0:
-                continue
-            AdjTotItems = TotItems/denominator     
-            if AdjTotItems > 0:
-                ATIs.append(AdjTotItems)
 
-        for index, i in CScount.iterrows():
-            TotItems = i['TotItems']#.astype(float)
-            people = i['People']#.astype(float)
-            hours = i['Time_hours']#.astype(float)
-            time = hours*60
-            m = i['Total_distance(m)']#.astype(float)
-            kmcs = m / 1000
-            #calculate ATI
-            denominator = (people*time)*kmcs
-            if denominator == 0:
-                continue
-            AdjTotItems = TotItems/denominator     
-            if AdjTotItems > 0:
-                ATIs.append(AdjTotItems) 
-              
-    
-        lite_denom = (lite_people*lite_time)*lite_km
-        if lite_denom == 0.0:
-            ATI_lite = 0.0
-        else:
-            ATI_lite = lite_items/lite_denom
-    
-        ATI_next = sum(ATIs)
-#Adjusted total items    
-        ATI = ATI_next + ATI_lite + ATI_survey
-        '''
         new_row = pd.DataFrame([{'month':month, 'total_submisssions':total_CS, 'total_count':total_count,
                                   'total_survey':total_survey, 'total_lite': count_lite,
                                   'no_people':total_people, 
@@ -1204,7 +1142,8 @@ def overview_stats(folderin, folderout):
 
 def overview_stats_just_survey_and_count(month, folderin, folderout):
     """
-    A function which takes clean monthly TFT survey data and produces monthly stats
+    A function which takes clean monthly TFT survey data and produces monthly 
+    stats for months where there is only survey and count data
     
     Parameters
     ----------
@@ -2147,7 +2086,8 @@ def overview_stats_just_survey_and_count(month, folderin, folderout):
 
 def overview_stats_just_survey(folderin, folderout):
     """
-    A function which takes clean monthly TFT survey data and produces monthly stats
+    A function which takes clean monthly TFT survey data and produces monthly 
+    stats for months where there is only survey data
     
     Parameters
     ----------

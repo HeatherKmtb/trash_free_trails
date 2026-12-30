@@ -10,18 +10,20 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
-def add_extra_data(filein, loughrigg, fileout, items, bags):
+def add_extra_data(filein, historic, fileout, items, bags):
     """
-    A function which takes data from the Rydal BBC clean and prepares it
+    A function which takes data from a repeated event clean and adds it to 
+    historical data for that event / location with top category data. 
+    Here DRS, EPR and dog poo.
     
     Parameters
     ----------
     
     filein: string
-            path to input csv of Rydal composition data
+            path to input csv of new composition data
             
     loughrigg: string
-            path to csv with existing loughrigg survey data
+            path to csv with existing regrouped historic event data
             
     fileout: string
             path for folder to save results in
@@ -93,7 +95,7 @@ def add_extra_data(filein, loughrigg, fileout, items, bags):
     total_time = (df['People'] * df['Time_hours']).sum()
     date = '13/06/2026'
     
-    results = pd.read_csv(loughrigg)
+    results = pd.read_csv(historic)
     
     new_row = pd.DataFrame([{'Date_TrailClean':date, 'People':people, 'Distance_km':km,
                               'Time_hours':total_time, 'TotItems':new_items,
@@ -113,7 +115,7 @@ def add_extra_data(filein, loughrigg, fileout, items, bags):
 
 def loughrigg_stats_and_graphs(TFTin, folderout):
     """
-    A function which takes prepared Loughrigg data and produces graphs
+    A function which takes prepared data and produces graphs
     
     Parameters
     ----------
@@ -531,6 +533,73 @@ def lite_data(filein, averages, graphsout):
     plt.savefig(graphsout + 'AI_pie_chart.png', dpi=300, bbox_inches='tight', 
                 facecolor = bg_color, edgecolor='none')
     plt.close
+    
+    
+def loughrigg_linegraph(TFTin, folderout):
+    
+    # Load your data
+    df = pd.read_csv(TFTin)
+    
+    # Define colors and fonts
+    bg_color = '#312e30'
+    line_colors = {
+        'Total Items': '#84C26C',
+        'DRS': '#223B18',
+        'EPR': '#3D6A2C',
+        'Dog Poo': '#599B40'
+    }
+    
+    afont = {'family': 'sans-serif', 'weight': 'normal', 'size': 12, 'color': 'white'}
+    tfont = {'family': 'sans-serif', 'weight': 'bold', 'size': 18, 'color': 'white'}
+    
+    # Create the figure and axis
+    fig, ax = plt.subplots(figsize=(10, 6), facecolor=bg_color)
+    ax.set_facecolor(bg_color)
+    
+    # Plot lines for each category
+    ax.plot(df['Date_TrailClean'], df['TotItems'], color=line_colors['Total Items'], label='Total Items', marker='o')
+    ax.plot(df['Date_TrailClean'], df['DRS'], color=line_colors['DRS'], label='DRS', marker='o')
+    ax.plot(df['Date_TrailClean'], df['EPR'], color=line_colors['EPR'], label='EPR', marker='o')
+    ax.plot(df['Date_TrailClean'], df['poo'], color=line_colors['Dog Poo'], label='Dog Poo', marker='o')
+    
+    # Add percentage labels for each line (optional)
+    for idx, row in df.iterrows():
+        x = row['Date_TrailClean']
+    
+        # Total Items
+        total = row['TotItems']
+        if total > 0:
+            ax.text(x, row['TotItems'], f'{row["TotItems"]}', ha='center', va='bottom', color='white', fontsize=9)
+    
+        # DRS
+        if row['DRS'] > 0:
+            ax.text(x, row['DRS'], f'{row["DRS"]}', ha='center', va='bottom', color=line_colors['DRS'], fontsize=9)
+    
+        # EPR
+        if row['EPR'] > 0:
+            ax.text(x, row['EPR'], f'{row["EPR"]}', ha='center', va='bottom', color=line_colors['EPR'], fontsize=9)
+    
+        # Dog Poo
+        if row['poo'] > 0:
+            ax.text(x, row['poo'], f'{row["poo"]}', ha='center', va='bottom', color=line_colors['Dog Poo'], fontsize=9)
+    
+    # Styling
+    ax.set_xlabel('Date', **afont)
+    ax.set_ylabel('Total Items', **afont)
+    ax.set_title('Items per Trail Clean Breakdown', **tfont, pad=15)
+    ax.set_ylim(0, None)
+    ax.legend(facecolor=bg_color, edgecolor='white', labelcolor='white')
+    
+    # Rotate x-axis labels to prevent overlapping
+    plt.xticks(rotation=45, ha='right')
+    ax.tick_params(colors='white', which='both')
+    
+    for spine in ax.spines.values():
+        spine.set_color('white')
+    
+    # Save the figure
+    plt.savefig(folderout + '/total_items_line_graph.png', bbox_inches='tight', facecolor=bg_color, edgecolor='none')
+    plt.close()
     
         
         

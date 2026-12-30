@@ -571,12 +571,22 @@ def date_location_extract_data(folderin, start_date, end_date, postcode, foldero
         else:
             dfs[name].to_csv(folderout + name + postcode + '.csv', index=False)
 
-def joining_new_dfs(folderin, folderout, name):
-    csv_files = glob.glob(os.path.join(folderin, name + "*.csv"))
+def joining_new_dfs(folderin, folderout):
+    
+    names = ['count','lite','survey','CSsurvey','CScount','experience','TFR']
+    
+    for name in names:
+        csv_files = glob.glob(os.path.join(folderin, name + "*.csv"))
+        
+        if csv_files.empty:
+            print('missing ' + name)
+            continue
 
-    dfs = [pd.read_csv(f) for f in csv_files]
-    combined_df = pd.concat(dfs, ignore_index=True)
-    combined_df.to_csv(os.path.join(folderout, name + ".csv"), index=False)
+        dfs = [pd.read_csv(f) for f in csv_files]
+        combined_df = pd.concat(dfs, ignore_index=True)
+        combined_df.to_csv(os.path.join(folderout, name + ".csv"), index=False)
+    
+    
         
         
     

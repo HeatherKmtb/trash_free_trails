@@ -148,7 +148,7 @@ def survey_clean_data(TFTin, TFTout):
     
     
     #need distance = 0 changed to ? here - use an average here!!!!
-    df_clean.loc[df_clean['Distance_km'] == 0, 'Distance_km'] = 4.83
+    #df_clean.loc[df_clean['Distance_km'] == 0, 'Distance_km'] = 4.83
 
     #calculate AdjTotItems
     #start by converting data to floats (numbers) and defining for calcs

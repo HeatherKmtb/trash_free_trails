@@ -187,7 +187,7 @@ def four_comparison_composition_pies_one_df(TFTin, toptitle, TFTout):
     df = pd.read_csv(TFTin)
  
     #SUP composition comparison
-    DRS = ['Value Plastic Water Bottles','Value Plastic Soft Drink Bottles',
+    DRS = ['Value Plastic Soft Drink Bottles',
     'Value Aluminium soft drink cans', 'Value Glass soft drink bottles',
     'Value Plastic energy drink bottles','Value Aluminium energy drink can',
     'Value Aluminium alcoholic drink cans','Value Glass alcoholic bottles',
@@ -217,8 +217,7 @@ def four_comparison_composition_pies_one_df(TFTin, toptitle, TFTout):
     'Value Nicotine related packaging'
     ]
     
-    poo = ['Value Full Dog Poo Bags','Value Unused Dog Poo Bags',
-           'Value Unbagged dog poo'
+    poo = ['Value Plastic Water Bottles'
            ]
     
     #poo = ['Value Outdoor event related (e.g.race)',
@@ -273,8 +272,9 @@ def four_comparison_composition_pies_one_df(TFTin, toptitle, TFTout):
     'Value Too small/dirty to ID','Value Other Miscellaneous'
     ]
        
-    nicotine = ['Value Cigarette Butts','Value Nicotine pouches','Value Disposable vapes',
-            'Value Nicotine related packaging','Value Other nicotine related'
+    nicotine = ['Value Camping','Value Fireworks','Value Seasonal (Christmas and/or Easter)',
+    'Value Rubber balloons','Value Foil balloons','Value Outdoor event related (e.g.race)',
+    'Value Biking specific','Value Hiking specific','Value Other outdoor related'
             ]
     
     bg_color = '#312e30'
@@ -294,7 +294,7 @@ def four_comparison_composition_pies_one_df(TFTin, toptitle, TFTout):
     for i in range(4):
         #Resolve nan issues
         row = df.iloc[i]
-        row_title = row['postcode']
+        row_title = row['TrailName']
 
         # Select the current subplot position (1 to 4)
         ax = plt.subplot(2, 2, i + 1)
@@ -309,8 +309,8 @@ def four_comparison_composition_pies_one_df(TFTin, toptitle, TFTout):
         other_sum = tot_sum - (drs_sum + epr_sum + poo_sum + nico_sum)
     
         # Define initial labels and values
-        labels = ['DRS', 'EPR', 'Dog poo', 'Nicotine related','Other']
-        values = [drs_sum, epr_sum, poo_sum, nico_sum, other_sum]
+        labels = ['Other DRS', 'Plastic water bottles', 'EPR',  'Outdoor kit','Other']
+        values = [drs_sum, poo_sum, epr_sum,  nico_sum, other_sum]
         
         afont = {'family' : 'sans-serif',
             'weight' : 'normal',
@@ -333,7 +333,7 @@ def four_comparison_composition_pies_one_df(TFTin, toptitle, TFTout):
             labels=labels,
             colors=colors,
             autopct='%1.1f%%',
-            startangle=140,
+            startangle=270,
             counterclock=False,
             textprops=dict(**afont)
             )

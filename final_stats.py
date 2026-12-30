@@ -43,7 +43,7 @@ def overview_stats(folderin, folderout):
     #CSsurvey = pd.read_csv(folderin + 'CS_survey.csv')
     #CScount = pd.read_csv(folderin + 'CS_count.csv')
     #bag_res_lite = pd.read_csv(folderin + 'bag_res_lite.csv')
-    tfr = pd.read_csv(folderin + 'TFR.csv')
+    tfr = pd.read_csv(folderin + 'tfr.csv')
     experience = pd.read_csv(folderin + 'experience.csv')
     
     
